@@ -28,7 +28,7 @@ One way to improve things is to adopt a lot of [custom git aliases and shell scr
 
 ## Why `git stack`?
 
-Reason 1: `git stack` works entirely on top of native Git by inferring stacks from your commit structure. That means it's "just Git", rather than a whole new paradigm, and works whether you prefer to rebase or merge - because both work with native Git. Conversely, many of the [popular](https://graphite.dev/) [stacking](https://github.com/aviator-co/av) [tools](https://github.com/gitbutlerapp/gitbutler) use external metadata to keep track of stacks. They work really well and can use that external state to drive more powerful features, but they don't quite feel like native git anymore and sometimes impose additional restrictions on how you use Git.
+Reason 1: `git stack` works entirely on top of native Git by inferring stacks from your commit structure. That means it's "just Git", rather than a whole new paradigm, and works whether you prefer to rebase or merge. Conversely, many of the [popular](https://graphite.dev/) [stacking](https://github.com/aviator-co/av) [tools](https://github.com/gitbutlerapp/gitbutler) use external metadata to keep track of stacks. They work really well and can use that external state to drive more powerful features, but they don't quite feel like native git anymore and sometimes impose additional restrictions on how you use Git.
 
 Reason 2: `git stack` integrates with both Gitlab and Github to automate creating and updating MRs/PRs from a stack. I was surprised to find that most of the popular stacking tools only support Github.
 
