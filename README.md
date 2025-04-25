@@ -21,7 +21,7 @@ Stacking branches works natively in Git, and has been made better with recent ad
 However, if you stack frequently (or would like to, e.g. to create [small PRs](https://graphite.dev/guides/best-practices-managing-pr-size#why-pull-request-size-matters)), I think the out-of-the-box experience falls short:
 
 - Keeping track of which branches are stacked together, and in which order, is left to the user. If you modify your branches into some degenerate stack, it's also on you to figure out there's a problem.
-- OUt of the box, there's no easy way to push all branches in a stack out of 
+- Out of the box, there's no easy way to push all branches in a stack
 - Once you've pushed your branches, you also need to manually set the target branches on Gitlab/Github. If you want to give reviewers context about other PRs in the stack, you need to manually link to those PRs.
 
 One way to improve things is to adopt a lot of [custom git aliases and shell scripts](https://www.codetinkerer.com/2023/10/01/stacked-branches-with-vanilla-git.html). I did that for a long time, but some things were still hard to automate robustly.
