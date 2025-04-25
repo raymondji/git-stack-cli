@@ -6,7 +6,7 @@ A minimal CLI that makes native stacked branches more ergonomic. Integrates with
 
 Core usage:
 - `git checkout -b myfeature`: create branches how you normally would
-- `git stack branch`: list branches in the current stack, in order
+- `git stack branch`: list branches in the current stack
 - `git stack push`: push branches in the current stack and open MRs/PRs
 - `git stack list`: list all stacks
 
@@ -14,29 +14,25 @@ Core usage:
 
 https://graphite.dev/blog/stacked-prs has a good overview on what it is and why you might want to do it.
 
-## What's hard about stacking branches in Git?
+## What's hard about stacking branches natively in Git?
 
-Stacking branches is natively supported in Git, and has been made better with recent additions like [`--update-refs`](https://andrewlock.net/working-with-stacked-branches-in-git-is-easier-with-update-refs/). If you stack infrequently, I think the Git CLI provides a good enough out-of-the-box experience.
+Stacking branches works natively in Git, and has been made better with recent additions like [`--update-refs`](https://andrewlock.net/working-with-stacked-branches-in-git-is-easier-with-update-refs/). If you stack infrequently, I think the Git CLI provides a good enough out of the box experience.
 
 However, if you stack frequently (or would like to, e.g. to create [small PRs](https://graphite.dev/guides/best-practices-managing-pr-size#why-pull-request-size-matters)), I think the out-of-the-box experience falls short:
 
 - Keeping track of which branches are stacked together, and in which order, is left to the user. If you modify your branches into some degenerate stack, it's also on you to figure out there's a problem.
-- It's not clear how to push all branches in a stack except listing them out individually.
-- Once you've pushed your branches, you also need to manually set the target branches on Gitlab/Github. If you want to give reviewers context about other PRs in the stack, that's manual too.
+- OUt of the box, there's no easy way to push all branches in a stack out of 
+- Once you've pushed your branches, you also need to manually set the target branches on Gitlab/Github. If you want to give reviewers context about other PRs in the stack, you need to manually link to those PRs.
 
 One way to improve things is to adopt a lot of [custom git aliases and shell scripts](https://www.codetinkerer.com/2023/10/01/stacked-branches-with-vanilla-git.html). I did that for a long time, but some things were still hard to automate robustly.
 
 ## Why `git stack`?
 
-`git stack` aims to provide a small but useful feature set that makes working with native stacked branches easier.
+Reason 1: `git stack` works entirely on top of native Git by inferring stacks from your commit structure. That means it's "just Git", rather than a whole new paradigm, and works whether you prefer to rebase or merge - because both work with native Git. Conversely, many of the [popular](https://graphite.dev/) [stacking](https://github.com/aviator-co/av) [tools](https://github.com/gitbutlerapp/gitbutler) use external metadata to keep track of stacks. They work really well and can use that external state to drive more powerful features, but they don't quite feel like native git anymore and sometimes impose additional restrictions on how you use Git.
 
-Many of the [popular](https://graphite.dev/) [stacking](https://github.com/aviator-co/av) [tools](https://github.com/gitbutlerapp/gitbutler) require external metadata to keep track of stacks. They work really well and can use that external state to drive more powerful features, but as a user you can't just `git checkout -b myfeature` anymore. `git stack` makes different tradeoffs and works entirely on top of native Git. It's stateless, and works by automatically parsing stacks from your commit structure. It works most similarly to https://github.com/gitext-rs/git-stack.
+Reason 2: `git stack` integrates with both Gitlab and Github to automate creating and updating MRs/PRs from a stack. I was surprised to find that most of the popular stacking tools only support Github.
 
-TODO: [Other](https://github.com/ezyang/ghstack) [options](https://github.com/spacedentist/spr/) model stacks using one branch per stack and one commit per pull request. This approach (inspired by Phabricator) can work really well with rebase workflows. However, this approach feels less native to Git, and trades off some of the flexibility of Git. `git stack` works entirely on top of native Git features, so you can use one commit per branch/PR, or multiple commits; and you can use `git rebase` or `git merge` to manage your stacked branches.
-
-Lastly, `git stack` helps with the other half of the puzzle. It integrates with both Gitlab and Github to automate creating and updating MRs/PRs from a stack. I was surprised to find that most of the popular stacking tools only support Github.
-
-## Installation
+## Getting started
 
 Go version >= 1.22 is required. To install Go on macOS:
 ```
@@ -63,9 +59,9 @@ To learn how to use `git stack`, you can access an interactive tutorial built-in
 git stack learn
 ```
 
-## Sample usage
+## Sample output
 
-This sample output is taken from `git stack learn --chapter=1 --mode=exec`.
+This is taken from `git stack learn --chapter 1 --mode=exec`:
 
 ```
 ╭──────────────────────────────────────────────────╮
@@ -211,7 +207,7 @@ Your branch is ahead of 'origin/main' by 2 commits.
 
 ```
 
-## How does it work?
+## Concepts
 
 When working with Git we often think in terms of branches as the unit of work, and Gitlab/Github both tie pull requests to branches. Thus, `git stack` presents stacks as "stacks of branches".
 
