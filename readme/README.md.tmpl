@@ -2,31 +2,28 @@
 
 # git stack
 
-**`git stack`** is a lightweight CLI that makes working with **stacked branches** in Git easier.
+**`git stack`** is a small CLI that makes working with **stacked branches** in Git easier.
 
 ### TL;DR – What can it do?
 
 - 🚀 `git stack push` — push a whole stack of branches and open PRs/MRs
 - 🧱 `git stack branch` — view branches in your current stack
 - 📋 `git stack list` — view all active stacks
-- 🧰 Integrates with GitHub and GitLab to manage PRs and MRs for you
+- 🧰 Integrates with GitHub and GitLab
 
 ## What is stacking?
 
-Stacking lets you break big changes into smaller, reviewable pull requests. Each branch builds on top of the last, forming a stack. See [this intro](https://graphite.dev/blog/stacked-prs) for a helpful overview.
+Stacking lets you break big changes into smaller, easier-to-review pull requests. Each branch in the stack builds on top of the last. See [this intro](https://graphite.dev/blog/stacked-prs) for a helpful overview.
 
 ## Why use `git stack`?
 
 Git supports stacking out of the box, but it's tedious:
 
-- You have to manually track the branch order
+- You have to manually track which branches are stacked together - and in what order
 - There's no built-in way to push a full stack of PRs
 - Target branches in GitHub/GitLab need to be set by hand
 
-You can script your way around some of this, but it's clunky.
-
-**`git stack` makes stacking much easier**, while offering different tradeoffs from popular stacking tools. Instead of requiring large changes to your Git workflow and external metadata, `git stack` 
-works entirely on top of native Git.
+**`git stack` makes stacking much easier**, while aiming to feel like a natural extension of the Git CLI - not a replacement.
 
 ## Quickstart
 
