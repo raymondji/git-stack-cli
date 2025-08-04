@@ -2,66 +2,50 @@
 
 # git stack
 
-A minimal CLI that makes native stacked branches more ergonomic. Integrates with Gitlab and Github.
+**`git stack`** is a small CLI that makes working with **stacked branches** in Git easier.
 
-Core usage:
-- `git checkout -b myfeature`: create branches how you normally would
-- `git stack branch`: list branches in the current stack
-- `git stack push`: push branches in the current stack and open MRs/PRs
-- `git stack list`: list all stacks
+### TL;DR – What can it do?
+
+- 🚀 `git stack push` — push a whole stack of branches and open PRs/MRs
+- 🧱 `git stack branch` — view branches in your current stack
+- 📋 `git stack list` — view all active stacks
+- 🧰 Integrates with GitHub and GitLab
 
 ## What is stacking?
 
-https://graphite.dev/blog/stacked-prs has a good overview on what it is and why you might want to do it.
+Stacking lets you break big changes into smaller, easier-to-review pull requests. Each branch in the stack builds on top of the last. See [this intro](https://graphite.dev/blog/stacked-prs) for a helpful overview.
 
-## What's hard about stacking branches natively in Git?
+## Why use `git stack`?
 
-Stacking branches works natively in Git, and has been made better with recent additions like [`--update-refs`](https://andrewlock.net/working-with-stacked-branches-in-git-is-easier-with-update-refs/). If you stack infrequently, I think the Git CLI provides a good enough out of the box experience.
+Git supports stacking out of the box, but it's tedious:
 
-However, if you stack frequently (or would like to, e.g. to create [small PRs](https://graphite.dev/guides/best-practices-managing-pr-size#why-pull-request-size-matters)), I think the out-of-the-box experience falls short:
+- You have to manually track which branches are stacked together - and in what order
+- There's no built-in way to push a full stack of PRs
+- Target branches in GitHub/GitLab need to be set by hand
 
-- Keeping track of which branches are stacked together, and in which order, is left to the user. If you modify your branches into some degenerate stack, it's also on you to figure out there's a problem.
-- Out of the box, there's no easy way to push all branches in a stack
-- Once you've pushed your branches, you also need to manually set the target branches on Gitlab/Github. If you want to give reviewers context about other PRs in the stack, you need to manually link to those PRs.
+**`git stack` makes stacking much easier**, while aiming to feel like a natural extension of the Git CLI - not a replacement.
 
-One way to improve things is to adopt a lot of [custom git aliases and shell scripts](https://www.codetinkerer.com/2023/10/01/stacked-branches-with-vanilla-git.html). I did that for a long time, but some things were still hard to automate robustly.
+## Quickstart
 
-## Why `git stack`?
-
-Reason 1: `git stack` works entirely on top of native Git by inferring stacks from your commit structure. That means it's "just Git", rather than a whole new paradigm, and works whether you prefer to rebase or merge. Conversely, many of the [popular](https://graphite.dev/) [stacking](https://github.com/aviator-co/av) [tools](https://github.com/gitbutlerapp/gitbutler) use external metadata to keep track of stacks. They work really well and can use that external state to drive more powerful features, but they don't quite feel like native git anymore and sometimes impose additional restrictions on how you use Git.
-
-Reason 2: `git stack` integrates with both Gitlab and Github to automate creating and updating MRs/PRs from a stack. I was surprised to find that most of the popular stacking tools only support Github.
-
-## Getting started
-
-Go version >= 1.22 is required. To install Go on macOS:
+You'll need Go 1.22+ installed. On macOS:
 ```
 brew install go 
 ```
 
-To install `git stack`:
+Install `git stack`:
 ```
-go install github.com/raymondji/git-stack-cli/cmd/git-stack@0.37.0
-```
-
-## Getting started
-
-The `git stack` binary is named `git-stack`. Git offers a handy trick allowing binaries named `git-<foo>` to be invoked as git subcommands, so `git stack` can be invoked as `git stack`.
-
-`git stack` needs a Gitlab/Github personal access token in order to manage MRs/PRs for you. To set this up:
-```
-cd ~/your/git/repo
-git stack init
+go install github.com/raymondji/git-stack-cli/cmd/git-stack@0.39.0
 ```
 
-To learn how to use `git stack`, you can access an interactive tutorial built-in to the CLI:
+In your Git repo:
 ```
-git stack learn
+git stack init  # Set up with your GitHub/GitLab token
+git stack learn # Launch interactive CLI tutorial
 ```
 
-## Sample output
+## Sample usage
 
-This is taken from `git stack learn --chapter 1 --mode=exec`:
+This sample output is taken from `git stack learn --chapter=1 --mode=exec`.
 
 ```
 ╭──────────────────────────────────────────────────╮
@@ -76,8 +60,7 @@ This is taken from `git stack learn --chapter 1 --mode=exec`:
 │                                                  │
 ╰──────────────────────────────────────────────────╯
 > git checkout main
-Your branch is ahead of 'origin/main' by 2 commits.
-  (use "git push" to publish your local commits)
+Your branch is up to date with 'origin/main'.
 ╭──────────────────────────────────────────────────╮
 │                                                  │
 │ Next, let's create our first branch:             │
@@ -87,7 +70,7 @@ Your branch is ahead of 'origin/main' by 2 commits.
 > echo 'hello world' > myfirststack.txt
 > git add .
 > git commit -m 'hello world'
-[myfirststack 7723ab0] hello world
+[myfirststack eb4a6fe] hello world
  1 file changed, 1 insertion(+)
  create mode 100644 myfirststack.txt
 ╭──────────────────────────────────────────────────╮
@@ -99,11 +82,11 @@ Your branch is ahead of 'origin/main' by 2 commits.
 > git checkout -b myfirststack-pt2
 > echo 'have a break' >> myfirststack.txt
 > git commit -am 'break'
-[myfirststack-pt2 c33d954] break
+[myfirststack-pt2 e3579cb] break
  1 file changed, 1 insertion(+)
 > echo 'have a kitkat' >> myfirststack.txt
 > git commit -am 'kitkat'
-[myfirststack-pt2 80f9079] kitkat
+[myfirststack-pt2 7c3f014] kitkat
  1 file changed, 1 insertion(+)
 ╭──────────────────────────────────────────────────╮
 │                                                  │
@@ -124,9 +107,9 @@ Your branch is ahead of 'origin/main' by 2 commits.
 │                                                  │
 ╰──────────────────────────────────────────────────╯
 > git stack log
-80f9079 kitkat
-c33d954 break
-7723ab0 hello world
+7c3f014 kitkat
+e3579cb break
+eb4a6fe hello world
 ╭──────────────────────────────────────────────────╮
 │                                                  │
 │ We can easily push all branches in the stack and │
@@ -136,23 +119,23 @@ c33d954 break
 │                                                  │
 ╰──────────────────────────────────────────────────╯
 > git stack push --open
-Pushed branches:
+[?25l[?2004h⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D[2K[?2004l[?25h[?1002l[?1003l[?1006lPushed branches:
 * myfirststack-pt2 (top)
-  └── https://github.com/raymondji/git-stack-cli/pull/207
+  └── https://github.com/raymondji/git-stack-cli/pull/209
 
   myfirststack
-  └── https://github.com/raymondji/git-stack-cli/pull/206
+  └── https://github.com/raymondji/git-stack-cli/pull/208
 ╭──────────────────────────────────────────────────╮
 │                                                  │
 │ We can quickly view the PRs at any point using:  │
 │                                                  │
 ╰──────────────────────────────────────────────────╯
 > git stack branch --prs
-* myfirststack-pt2 (top)
-  └── https://github.com/raymondji/git-stack-cli/pull/207
+[?25l[?2004h⣽ Fetching prs...[D⣻ Fetching prs...[D⢿ Fetching prs...[D⡿ Fetching prs...[D⣟ Fetching prs...[D[2K[?2004l[?25h[?1002l[?1003l[?1006l* myfirststack-pt2 (top)
+  └── https://github.com/raymondji/git-stack-cli/pull/209
 
   myfirststack
-  └── https://github.com/raymondji/git-stack-cli/pull/206
+  └── https://github.com/raymondji/git-stack-cli/pull/208
 ╭──────────────────────────────────────────────────╮
 │                                                  │
 │ To sync the latest changes from the default      │
@@ -173,13 +156,12 @@ Successfully rebased myfirststack-pt2 on main
 │                                                  │
 ╰──────────────────────────────────────────────────╯
 > git checkout main
-Your branch is ahead of 'origin/main' by 2 commits.
-  (use "git push" to publish your local commits)
+Your branch is up to date with 'origin/main'.
 > git checkout -b mysecondstack
 > echo 'buy one get one free' > mysecondstack.txt
 > git add .
 > git commit -m 'My second stack'
-[mysecondstack 81acd7a] My second stack
+[mysecondstack dd16f86] My second stack
  1 file changed, 1 insertion(+)
  create mode 100644 mysecondstack.txt
 ╭──────────────────────────────────────────────────╮
@@ -207,7 +189,7 @@ Your branch is ahead of 'origin/main' by 2 commits.
 
 ```
 
-## Concepts
+## How does it work?
 
 When working with Git we often think in terms of branches as the unit of work, and Gitlab/Github both tie pull requests to branches. Thus, `git stack` presents stacks as "stacks of branches".
 
