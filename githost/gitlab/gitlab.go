@@ -57,7 +57,7 @@ func (g gitlabClient) GetChangeReqeuest(repoPath string, sourceBranch string) (i
 		return internal.ChangeRequest{}, fmt.Errorf("%w, source branch: %s", internal.ErrDoesNotExist, sourceBranch)
 	case 1:
 		mr := mergeRequests[0]
-		return convertMR(mr), nil
+		return convertBasicMR(mr), nil
 	default:
 		return internal.ChangeRequest{}, fmt.Errorf("found multiple merge requests for source branch: %s", sourceBranch)
 	}
@@ -126,6 +126,18 @@ func (g gitlabClient) CloseChangeRequest(repoPath string, cr internal.ChangeRequ
 }
 
 func convertMR(mr *gitlab.MergeRequest) internal.ChangeRequest {
+	return internal.ChangeRequest{
+		ID:             mr.IID,
+		SourceBranch:   mr.SourceBranch,
+		TargetBranch:   mr.TargetBranch,
+		Description:    mr.Description,
+		WebURL:         mr.WebURL,
+		MarkdownWebURL: fmt.Sprintf("%s+", mr.WebURL),
+		Title:          mr.Title,
+	}
+}
+
+func convertBasicMR(mr *gitlab.BasicMergeRequest) internal.ChangeRequest {
 	return internal.ChangeRequest{
 		ID:             mr.IID,
 		SourceBranch:   mr.SourceBranch,
