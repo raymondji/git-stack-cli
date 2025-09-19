@@ -34,7 +34,7 @@ brew install go
 
 Install `git stack`:
 ```
-go install github.com/raymondji/git-stack-cli/cmd/git-stack@0.39.0
+go install github.com/raymondji/git-stack-cli/cmd/git-stack@0.40.0
 ```
 
 In your Git repo:
@@ -70,7 +70,7 @@ Your branch is up to date with 'origin/main'.
 > echo 'hello world' > myfirststack.txt
 > git add .
 > git commit -m 'hello world'
-[myfirststack eb4a6fe] hello world
+[myfirststack 3b06d2a] hello world
  1 file changed, 1 insertion(+)
  create mode 100644 myfirststack.txt
 ╭──────────────────────────────────────────────────╮
@@ -82,11 +82,11 @@ Your branch is up to date with 'origin/main'.
 > git checkout -b myfirststack-pt2
 > echo 'have a break' >> myfirststack.txt
 > git commit -am 'break'
-[myfirststack-pt2 e3579cb] break
+[myfirststack-pt2 5bb0a7d] break
  1 file changed, 1 insertion(+)
 > echo 'have a kitkat' >> myfirststack.txt
 > git commit -am 'kitkat'
-[myfirststack-pt2 7c3f014] kitkat
+[myfirststack-pt2 92a982d] kitkat
  1 file changed, 1 insertion(+)
 ╭──────────────────────────────────────────────────╮
 │                                                  │
@@ -107,9 +107,9 @@ Your branch is up to date with 'origin/main'.
 │                                                  │
 ╰──────────────────────────────────────────────────╯
 > git stack log
-7c3f014 kitkat
-e3579cb break
-eb4a6fe hello world
+92a982d kitkat
+5bb0a7d break
+3b06d2a hello world
 ╭──────────────────────────────────────────────────╮
 │                                                  │
 │ We can easily push all branches in the stack and │
@@ -119,23 +119,23 @@ eb4a6fe hello world
 │                                                  │
 ╰──────────────────────────────────────────────────╯
 > git stack push --open
-[?25l[?2004h⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D[2K[?2004l[?25h[?1002l[?1003l[?1006lPushed branches:
+[?25l[?2004h⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D⣻ Pushing stack...[D⢿ Pushing stack...[D⡿ Pushing stack...[D⣟ Pushing stack...[D⣯ Pushing stack...[D⣷ Pushing stack...[D⣾ Pushing stack...[D⣽ Pushing stack...[D[2K[?2004l[?25h[?1002l[?1003l[?1006lPushed branches:
 * myfirststack-pt2 (top)
-  └── https://github.com/raymondji/git-stack-cli/pull/209
+  └── https://github.com/raymondji/git-stack-cli/pull/213
 
   myfirststack
-  └── https://github.com/raymondji/git-stack-cli/pull/208
+  └── https://github.com/raymondji/git-stack-cli/pull/212
 ╭──────────────────────────────────────────────────╮
 │                                                  │
 │ We can quickly view the PRs at any point using:  │
 │                                                  │
 ╰──────────────────────────────────────────────────╯
 > git stack branch --prs
-[?25l[?2004h⣽ Fetching prs...[D⣻ Fetching prs...[D⢿ Fetching prs...[D⡿ Fetching prs...[D⣟ Fetching prs...[D[2K[?2004l[?25h[?1002l[?1003l[?1006l* myfirststack-pt2 (top)
-  └── https://github.com/raymondji/git-stack-cli/pull/209
+[?25l[?2004h⣽ Fetching prs...[D⣻ Fetching prs...[D⢿ Fetching prs...[D⡿ Fetching prs...[D⣟ Fetching prs...[D⣯ Fetching prs...[D[2K[?2004l[?25h[?1002l[?1003l[?1006l* myfirststack-pt2 (top)
+  └── https://github.com/raymondji/git-stack-cli/pull/213
 
   myfirststack
-  └── https://github.com/raymondji/git-stack-cli/pull/208
+  └── https://github.com/raymondji/git-stack-cli/pull/212
 ╭──────────────────────────────────────────────────╮
 │                                                  │
 │ To sync the latest changes from the default      │
@@ -161,7 +161,7 @@ Your branch is up to date with 'origin/main'.
 > echo 'buy one get one free' > mysecondstack.txt
 > git add .
 > git commit -m 'My second stack'
-[mysecondstack dd16f86] My second stack
+[mysecondstack eb99497] My second stack
  1 file changed, 1 insertion(+)
  create mode 100644 mysecondstack.txt
 ╭──────────────────────────────────────────────────╮
