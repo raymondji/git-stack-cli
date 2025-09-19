@@ -20,11 +20,13 @@ import (
 var pushSaferForceFlag bool
 var pushForceFlag bool
 var pushCreatePRsFlag bool
+var noVerifyFlag bool
 
 func init() {
 	pushCmd.Flags().BoolVarP(&pushSaferForceFlag, "safer-force", "f", false, "see git push --force-with-lease and --force-if-includes")
 	pushCmd.Flags().BoolVarP(&pushForceFlag, "force", "F", false, "see git push --force")
 	pushCmd.Flags().BoolVarP(&pushCreatePRsFlag, "open", "o", false, "Open new PRs/MRs. Existing ones are always updated.")
+	pushCmd.Flags().BoolVarP(&noVerifyFlag, "no-verify", "n", false, "see git push --no-verify")
 }
 
 var pushCmd = &cobra.Command{
@@ -119,6 +121,7 @@ var pushCmd = &cobra.Command{
 					Force:           pushForceFlag,
 					ForceWithLease:  pushSaferForceFlag,
 					ForceIfIncludes: pushSaferForceFlag,
+					NoVerify:        noVerifyFlag,
 				})
 				return err
 			})

@@ -252,6 +252,7 @@ type PushOpts struct {
 	Force           bool
 	ForceWithLease  bool
 	ForceIfIncludes bool
+	NoVerify        bool
 }
 
 func (g git) Push(branchName string, opts PushOpts) (string, error) {
@@ -264,6 +265,9 @@ func (g git) Push(branchName string, opts PushOpts) (string, error) {
 	}
 	if opts.ForceIfIncludes {
 		args = append(args, "--force-if-includes")
+	}
+	if opts.NoVerify {
+		args = append(args, "--no-verify")
 	}
 
 	output, err := exec.Run("git", exec.WithArgs(args...))
