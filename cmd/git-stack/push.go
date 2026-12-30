@@ -7,7 +7,6 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/charmbracelet/huh/spinner"
 	"github.com/raymondji/git-stack-cli/concurrent"
 	"github.com/raymondji/git-stack-cli/githost"
 	"github.com/raymondji/git-stack-cli/libgit"
@@ -116,17 +115,17 @@ var pushCmd = &cobra.Command{
 			})
 
 			// Push all branches.
-			err = concurrent.ForEach(ctx, branches, func(ctx context.Context, branch string) error {
+			for _, branch := range branches {
 				_, err := git.Push(branch, libgit.PushOpts{
 					Force:           pushForceFlag,
 					ForceWithLease:  pushSaferForceFlag,
 					ForceIfIncludes: pushSaferForceFlag,
 					NoVerify:        noVerifyFlag,
+					Interactive:     true,
 				})
-				return err
-			})
-			if err != nil {
-				return nil, fmt.Errorf("failed to force push branches, errors: %v", err.Error())
+				if err != nil {
+					return nil, fmt.Errorf("failed to push branch %s: %w", branch, err)
+				}
 			}
 
 			// Create any new PRs
@@ -164,16 +163,9 @@ var pushCmd = &cobra.Command{
 			})
 		}
 
-		var prs []githost.PullRequest
-		var actionErr error
-		action := func() {
-			prs, actionErr = pushStack()
-		}
-		if err = spinner.New().Title("Pushing stack...").Action(action).Run(); err != nil {
+		prs, err := pushStack()
+		if err != nil {
 			return err
-		}
-		if actionErr != nil {
-			return actionErr
 		}
 		prsBySourceBranch := map[string]githost.PullRequest{}
 		for _, pr := range prs {
