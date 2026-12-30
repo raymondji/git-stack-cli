@@ -253,6 +253,7 @@ type PushOpts struct {
 	ForceWithLease  bool
 	ForceIfIncludes bool
 	NoVerify        bool
+	Interactive     bool // Connect git push to the current terminal for credential prompts.
 }
 
 func (g git) Push(branchName string, opts PushOpts) (string, error) {
@@ -270,7 +271,11 @@ func (g git) Push(branchName string, opts PushOpts) (string, error) {
 		args = append(args, "--no-verify")
 	}
 
-	output, err := exec.Run("git", exec.WithArgs(args...))
+	output, err := exec.Run(
+		"git",
+		exec.WithArgs(args...),
+		exec.WithInteractive(opts.Interactive),
+	)
 	if err != nil {
 		return "", fmt.Errorf("failed to push branch, args: %v, %w", args, err)
 	}
